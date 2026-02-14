@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nour ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  background:radial-gradient(circle at top,#ffd6e8,#ffb6d5,#fff);
+  overflow:hidden;
+}
+
+.container{text-align:center;}
+
+h1{
+  font-size:38px;
+  color:#ff2d6f;
+}
+
+button{
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  margin:10px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff2d6f;
+  color:white;
+  box-shadow:0 0 20px #ff2d6f88;
+}
+
+#no{
+  background:#eee;
+  position:absolute;
+}
+
+.yay{display:none;}
+
+.photo{
+  margin-top:20px;
+  width:280px;
+  border-radius:25px;
+  border:6px solid white;
+  box-shadow:0 0 50px #ff2d6f66;
+}
+
+.hearts{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  font-size:26px;
+  animation:float 3s linear forwards;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container" id="question">
+  <h1>Nour ❤️</h1>
+  <p>Will you be my Valentine?</p>
+  <button id="yes">YES</button>
+  <button id="no">NO</button>
+</div>
+
+<div class="container yay" id="yayPage">
+  <h1>💖 YAY Nour 💖</h1>
+  <p>Best decision ever 😘</p>
+
+  <!-- TA PHOTO -->
+  <img src="photo1.jfif" class="photo">
+
+  <p style="margin-top:20px;font-size:26px;color:#ff2d6f;">I love you ❤️</p>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const music=document.getElementById("music");
+
+function moveButton(){
+  const x=Math.random()*(window.innerWidth-100);
+  const y=Math.random()*(window.innerHeight-50);
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+}
+noBtn.onmouseover=moveButton;
+noBtn.onclick=moveButton;
+
+yesBtn.onclick=()=>{
+  document.getElementById("question").style.display="none";
+  document.getElementById("yayPage").style.display="block";
+  music.play();
+  startHearts();
+};
+
+function startHearts(){
+  const hearts=document.getElementById("hearts");
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  },200);
+}
+</script>
+
+</body>
+</html>
